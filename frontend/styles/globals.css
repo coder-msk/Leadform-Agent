@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────
+   Design Tokens
+   ────────────────────────────────────────────── */
+:root {
+  --bg-base: #09090B;
+  --bg-surface-0: #0F0F12;
+  --bg-surface-1: #141418;
+  --bg-surface-2: #1A1A1F;
+  --bg-surface-3: #222228;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+
+  --accent-azure: #0070F3;
+  --accent-azure-glow: rgba(0, 112, 243, 0.25);
+  --accent-emerald: #10B981;
+  --accent-emerald-glow: rgba(16, 185, 129, 0.2);
+  --accent-rose: #F43F5E;
+  --accent-rose-glow: rgba(244, 63, 94, 0.2);
+  --accent-amber: #F59E0B;
+  --accent-amber-glow: rgba(245, 158, 11, 0.2);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+
+  color-scheme: dark;
+}
+
+/* ──────────────────────────────────────────────
+   Base
+   ────────────────────────────────────────────── */
+html {
+  background: var(--bg-base);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle animated mesh gradient behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(0, 112, 243, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(139, 92, 246, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ──────────────────────────────────────────────
+   Custom Scrollbar
+   ────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ──────────────────────────────────────────────
+   Glass Surfaces
+   ────────────────────────────────────────────── */
+.glass {
+  background: rgba(15, 15, 18, 0.65);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-strong {
+  background: rgba(20, 20, 24, 0.8);
+  backdrop-filter: blur(32px) saturate(1.5);
+  -webkit-backdrop-filter: blur(32px) saturate(1.5);
+  border: 1px solid var(--border-medium);
+}
+
+.glass-hover {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 1px var(--border-subtle), 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ──────────────────────────────────────────────
+   Keyframe Animations
+   ────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes log-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Utility classes */
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.04) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Staggered children animation */
+.stagger-children > * {
+  animation: fadeInUp 0.4s ease-out both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+
+/* ──────────────────────────────────────────────
+   Progress Bar
+   ────────────────────────────────────────────── */
+.progress-bar-gradient {
+  background: linear-gradient(90deg, var(--accent-azure), #6366F1, var(--accent-azure));
+  background-size: 200% 100%;
+  animation: gradient-shift 2s ease infinite;
+}
+
+/* ──────────────────────────────────────────────
+   Terminal Log Panel
+   ────────────────────────────────────────────── */
+.log-terminal {
+  background: rgba(9, 9, 11, 0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  font-family: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.log-terminal .log-line {
+  animation: log-enter 0.25s ease-out both;
+  padding: 2px 0;
+}
+
+.log-terminal .log-time {
+  color: var(--text-muted);
+  margin-right: 8px;
+}
+
+.log-terminal .log-success {
+  color: var(--accent-emerald);
+}
+
+.log-terminal .log-error {
+  color: var(--accent-rose);
+}
+
+.log-terminal .log-info {
+  color: var(--text-secondary);
+}
+
+/* ──────────────────────────────────────────────
+   Toggle Switch
+   ────────────────────────────────────────────── */
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--bg-surface-3);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--text-muted);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.toggle-switch[data-checked="true"] {
+  background: var(--accent-azure);
+  border-color: var(--accent-azure);
+}
+
+.toggle-switch[data-checked="true"]::after {
+  transform: translateX(20px);
+  background: white;
+}
+
+/* ──────────────────────────────────────────────
+   Tab Indicator
+   ────────────────────────────────────────────── */
+.tab-active {
+  color: var(--text-primary);
+  position: relative;
+}
+
+.tab-active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-azure);
+  border-radius: 1px;
+}
+
+/* ──────────────────────────────────────────────
+   Accent Bar (MetricsCard)
+   ────────────────────────────────────────────── */
+.accent-bar-azure { border-left: 3px solid var(--accent-azure); }
+.accent-bar-emerald { border-left: 3px solid var(--accent-emerald); }
+.accent-bar-rose { border-left: 3px solid var(--accent-rose); }
+.accent-bar-amber { border-left: 3px solid var(--accent-amber); }
+
+/* ──────────────────────────────────────────────
+   Glow effects
+   ────────────────────────────────────────────── */
+.glow-azure { box-shadow: 0 0 20px var(--accent-azure-glow); }
+.glow-emerald { box-shadow: 0 0 20px var(--accent-emerald-glow); }
+.glow-rose { box-shadow: 0 0 20px var(--accent-rose-glow); }
+
+/* ──────────────────────────────────────────────
+   File Upload Drop Zone
+   ────────────────────────────────────────────── */
+.drop-zone {
+  border: 1.5px dashed var(--border-medium);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-1);
+  transition: border-color 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+}
+
+.drop-zone:hover {
+  border-color: var(--accent-azure);
+  background: rgba(0, 112, 243, 0.04);
+}
+
+/* ──────────────────────────────────────────────
+   Result Card
+   ────────────────────────────────────────────── */
+.result-card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-1);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.result-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ──────────────────────────────────────────────
+   Empty state
+   ────────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+  text-align: center;
+}
