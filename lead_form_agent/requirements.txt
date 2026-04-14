@@ -1,0 +1,7 @@
+playwright
+openai
+pandas
+python-dotenv
+pydantic
+fastapi
+uvicorn

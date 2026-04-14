@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadFormAgent Debug Form</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Inter, "Avenir Next", Arial, sans-serif;
+        background: #ffffff;
+        color: #212529;
+      }
+      .container {
+        max-width: 760px;
+        margin: 40px auto;
+        background: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        margin-top: 0;
+        color: #000000;
+        font-size: 1.8rem;
+      }
+      .subtitle {
+        color: #6c757d;
+        margin-top: -8px;
+        margin-bottom: 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      label { display: block; font-size: 14px; margin-bottom: 6px; font-weight: 600; }
+      input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+        background: #ffffff;
+        color: #212529;
+        transition: border-color 140ms ease, box-shadow 140ms ease;
+      }
+      input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #00e5ff;
+        box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.15);
+      }
+      .full { grid-column: 1 / -1; }
+      .actions { margin-top: 16px; }
+      button {
+        background: linear-gradient(90deg, #00e5ff, #ff00d4);
+        color: #000000;
+        border: 0;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 10px 22px rgba(255, 0, 212, 0.2), 0 6px 20px rgba(0, 229, 255, 0.2);
+      }
+      #success {
+        display: none;
+        margin-top: 16px;
+        padding: 10px;
+        border: 1px solid #00e5ff;
+        border-radius: 10px;
+        color: #212529;
+        background: rgba(0, 229, 255, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Lead Intake Form</h1>
+      <div class="subtitle">Debug surface aligned with Studio White dashboard aesthetics.</div>
+      <form id="leadForm">
+        <div class="grid">
+          <div>
+            <label for="first_name">First Name</label>
+            <input id="first_name" name="first_name" placeholder="First Name" />
+          </div>
+          <div>
+            <label for="last_name">Last Name</label>
+            <input id="last_name" name="last_name" placeholder="Last Name" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="Email" />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" placeholder="Phone" />
+          </div>
+          <div>
+            <label for="company">Company</label>
+            <input id="company" name="company" placeholder="Company" />
+          </div>
+          <div>
+            <label for="job_title">Job Title</label>
+            <input id="job_title" name="job_title" placeholder="Job Title" />
+          </div>
+          <div class="full">
+            <label for="website">Website</label>
+            <input id="website" name="website" placeholder="https://..." />
+          </div>
+          <div>
+            <label for="budget">Budget</label>
+            <select id="budget" name="budget">
+              <option value="">Select budget</option>
+              <option>3000</option>
+              <option>5000</option>
+              <option>8000</option>
+              <option>12000</option>
+              <option>15000</option>
+            </select>
+          </div>
+          <div>
+            <label for="interest">Interest</label>
+            <select id="interest" name="interest">
+              <option value="">Select one</option>
+              <option>Lead Generation</option>
+              <option>Paid Ads</option>
+              <option>Website Redesign</option>
+              <option>Automation Setup</option>
+              <option>CRM Integration</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Additional details"></textarea>
+          </div>
+          <div class="full">
+            <label>
+              <input type="checkbox" name="subscribe" value="yes" />
+              Subscribe to updates
+            </label>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+      <div id="success">Thank you! Your response has been recorded successfully.</div>
+    </div>
+    <script>
+      const form = document.getElementById("leadForm");
+      const success = document.getElementById("success");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        success.style.display = "block";
+        window.history.pushState({}, "", "/thank-you");
+      });
+    </script>
+  </body>
+</html>

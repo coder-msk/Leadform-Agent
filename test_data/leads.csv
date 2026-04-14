@@ -1,0 +1,6 @@
+first_name,last_name,email,phone,company,job_title,website,budget,interest,subscribe
+Salman,Khan,salman.khan@example.com,+1-415-555-0101,Northstar Digital,Growth Manager,https://northstar.example.com,5000,Lead Generation,yes
+Aisha,Rahman,aisha.rahman@example.com,+1-415-555-0102,BlueOrbit Media,Marketing Director,https://blueorbit.example.com,12000,Paid Ads,no
+Daniel,Lee,daniel.lee@example.com,+1-415-555-0103,Vertex Commerce,Founder,https://vertex.example.com,8000,Website Redesign,yes
+Priya,Patel,priya.patel@example.com,+1-415-555-0104,Summit Labs,Operations Lead,https://summitlabs.example.com,3000,Automation Setup,yes
+Omar,Hassan,omar.hassan@example.com,+1-415-555-0105,Nova Health,Product Manager,https://novahealth.example.com,15000,CRM Integration,no
